@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nguyen Nguyen — 3D Generalist & Motion Designer</title>
+<meta name="description" content="Nguyen Nguyen is a 3D generalist and motion designer working across stylised animation, environment-led storytelling and experimental motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Limelight&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f6f2;
+    --white:#fff;
+    --ink:#080808;
+    --muted:#6d6d6d;
+    --line:#d9d7d1;
+    --red:#ff4438;
+    --body:'Poppins',Arial,Helvetica,sans-serif;
+    --funk:'Limelight',Impact,sans-serif;
+    --playfunk:'Bowlby One SC','Arial Black',sans-serif;
+    --gutter:clamp(18px,2.3vw,38px);
+    --header-h:66px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.38;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit}
+  img,video,svg{display:block;width:100%;max-width:100%}
+  h1,h2,h3,p,dl,dd{margin:0}
+  ::selection{background:var(--red);color:#fff}
+  :focus-visible{outline:2px solid var(--red);outline-offset:4px}
+  [hidden]{display:none!important}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--header-h);
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--gutter);
+    color:#fff;mix-blend-mode:difference;pointer-events:none;
+  }
+  .site-header a,.site-header button{pointer-events:auto;color:inherit}
+  .nav-left,.nav-right{display:flex;gap:clamp(18px,2vw,32px);align-items:center;font-size:clamp(13px,1.05vw,16px);font-weight:600;white-space:nowrap}
+  .nav-right{justify-content:flex-end}
+  .nav-link{position:relative;padding:8px 0;border:0;background:none;cursor:pointer;color:inherit}
+  .nav-link::after{display:none}
+  .site-header .nav-link:hover,.site-header .brand:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .brand{font-family:var(--funk);font-size:clamp(24px,2vw,34px);line-height:.9;letter-spacing:.01em;white-space:nowrap;transform:rotate(-1deg)}
+  .mobile-menu-button{display:none;border:0;background:none;padding:8px 0;font-size:11px}
+
+  /* ---------- fullscreen reel ---------- */
+  .hero,.showreel{width:100%;height:100svh;min-height:100svh}
+  .hero{background:#111}
+  .showreel{position:relative;overflow:hidden;background:#111;isolation:isolate}
+  .showreel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .showreel::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.13),transparent 25%,transparent 65%,rgba(0,0,0,.35));pointer-events:none}
+  .hero-caption{position:absolute;z-index:2;left:var(--gutter);bottom:clamp(24px,3vw,46px);color:#fff;width:min(470px,72vw);font-size:clamp(11px,.9vw,14px);line-height:1.45}
+  .hero-caption strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
+  .hero-index{position:absolute;z-index:2;right:var(--gutter);bottom:clamp(24px,3vw,46px);color:#fff;font-size:10px;letter-spacing:.07em;text-transform:uppercase}
+  .sound-pill{position:absolute;z-index:2;right:var(--gutter);top:calc(var(--header-h) + 10px);color:#fff;font-size:9px;text-transform:uppercase;letter-spacing:.07em;display:flex;align-items:center;gap:7px}
+  .sound-bars{display:flex;align-items:flex-end;gap:2px;height:11px}.sound-bars i{display:block;width:2px;background:#fff;animation:bars .8s ease-in-out infinite alternate}.sound-bars i:nth-child(1){height:4px}.sound-bars i:nth-child(2){height:10px;animation-delay:.15s}.sound-bars i:nth-child(3){height:6px;animation-delay:.3s}@keyframes bars{to{height:3px}}
+
+  /* ---------- intro / letter interaction ---------- */
+  .letter-play .word{display:inline-block;white-space:nowrap}
+  .letter-play .word:not(:last-child){margin-right:.24em}
+  .letter-play .letter{display:inline-block;position:relative;transform-origin:50% 72%;will-change:transform;color:inherit}
+  .letter-play .letter.is-active{transform:translateY(-.055em) scaleX(.88) scaleY(1.36) rotate(-2deg);color:var(--red);transition:transform .14s cubic-bezier(.2,.9,.35,1),color .1s ease}
+
+  /* ---------- work ---------- */
+  .work{background:var(--ink);color:#fff;padding:clamp(76px,8vw,130px) 0 clamp(100px,11vw,160px)}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:34px;margin:0 var(--gutter) clamp(34px,5vw,68px)}
+  .section-kicker{font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-bottom:13px}
+  .section-note{font-size:11px;line-height:1.55;opacity:.62;max-width:320px}
+  .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+  .project-card{display:block;min-width:0;background:#080808;color:#fff}
+  .project-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#191919}
+  .project-poster,.project-hover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .project-hover-video{opacity:0;transition:opacity .18s ease;pointer-events:none}
+  .project-card.video-active .project-hover-video{opacity:1}
+  .project-card.video-active .project-poster{opacity:0}
+  .project-poster{transition:opacity .18s ease}
+  .project-media::after{content:"↗";position:absolute;right:16px;top:13px;z-index:4;color:#fff;font-size:17px;opacity:0;transform:translate(-5px,5px);transition:.2s ease;text-shadow:0 1px 9px rgba(0,0,0,.4)}
+  .project-card:hover .project-media::after{opacity:1;transform:none}
+  .project-overlay-title{position:absolute;z-index:4;left:16px;bottom:13px;color:#fff;font-size:clamp(14px,1.7vw,28px);font-weight:700;letter-spacing:-.03em;text-shadow:0 2px 16px rgba(0,0,0,.55)}
+  .project-info{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:13px;align-items:start;padding:11px 16px 24px;font-size:10px;background:#080808}
+  .project-info .number{opacity:.38}.project-info h3{font-size:10px;font-weight:600}.project-info .type{text-align:right;opacity:.52}
+
+  /* ---------- short about on landing ---------- */
+  .about-preview{background:#fff;padding:clamp(100px,12vw,180px) var(--gutter)}
+  .about-preview-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.8fr);gap:clamp(60px,10vw,160px);align-items:start}
+  .about-preview h2{font-size:clamp(42px,5.9vw,90px);line-height:.98;letter-spacing:-.055em;font-weight:700}
+  .about-preview-copy p{font-size:clamp(17px,1.5vw,23px);line-height:1.48;letter-spacing:-.02em}
+  .read-more{display:inline-flex;align-items:center;gap:8px;margin-top:32px;font-size:12px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:3px}
+
+  /* ---------- contact ---------- */
+  .contact{min-height:78svh;background:#080808;color:#fff;padding:clamp(110px,13vw,200px) var(--gutter) 34px;display:flex;flex-direction:column;justify-content:space-between}
+  .contact h2{font-size:clamp(52px,9vw,145px);line-height:.86;letter-spacing:-.065em;max-width:1300px}
+  .contact-primary{display:flex;gap:clamp(18px,2.5vw,38px);flex-wrap:wrap;margin-top:clamp(28px,4vw,54px);font-size:clamp(18px,2vw,30px);font-weight:500}
+  .contact-primary a{border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:4px}
+  .contact-bottom{display:grid;grid-template-columns:1fr auto;gap:35px;align-items:end;margin-top:90px;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}
+  .contact-links{display:flex;gap:22px;flex-wrap:wrap;font-size:12px}.contact-meta{font-size:10px;opacity:.5;text-align:right}
+
+  /* ---------- contact drawer ---------- */
+  .contact-backdrop{position:fixed;inset:0;z-index:1990;background:rgba(0,0,0,.28);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
+  .contact-panel{position:fixed;top:0;right:0;bottom:0;z-index:2000;width:min(430px,90vw);background:#ff4b08;color:#fff;padding:clamp(26px,3vw,44px);transform:translateX(102%);transition:transform .42s cubic-bezier(.22,.8,.25,1);display:flex;flex-direction:column;justify-content:space-between;box-shadow:-18px 0 50px rgba(0,0,0,.18)}
+  .contact-panel.is-open{transform:none}.contact-backdrop.is-open{opacity:1;visibility:visible}
+  .contact-panel-close{align-self:flex-end;border:0;background:none;color:#080808;font-size:34px;line-height:1;cursor:pointer;padding:0}
+  .contact-panel-main{font-size:clamp(24px,2.4vw,38px);line-height:1.12;font-weight:500;letter-spacing:-.03em}
+  .contact-panel-main a{display:block}.contact-panel-main .phone{margin-bottom:4px}
+  .contact-panel-social{display:grid;gap:5px;font-size:clamp(18px,1.6vw,25px);font-weight:600}
+  .contact-panel-social a:hover{transform:translateX(5px)}
+  .contact-panel-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px;opacity:.7}
+
+  /* ---------- playground badge (landing only) ---------- */
+  .playground-badge{position:fixed;right:18px;bottom:18px;z-index:900;width:96px;height:96px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.15);transition:transform .22s ease}
+  .playground-badge:hover{transform:scale(1.065) rotate(2deg)}
+  .playground-badge svg{position:absolute;inset:3px;width:90px;height:90px;animation:spinBadge 14s linear infinite}.playground-badge .spark{font-family:var(--funk);font-size:20px;transform:rotate(-8deg)}
+  @keyframes spinBadge{to{transform:rotate(360deg)}}
+
+  /* ---------- route pages ---------- */
+  .route-page{min-height:100svh;background:var(--paper)}
+  .project-hero{position:relative;width:100%;height:100svh;overflow:hidden;background:#111}
+  .project-hero video,.project-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .project-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),transparent 60%,rgba(0,0,0,.55));pointer-events:none}
+  .project-hero-title{position:absolute;z-index:3;left:var(--gutter);bottom:clamp(25px,3vw,48px);color:#fff;font-size:clamp(36px,6vw,92px);font-weight:700;letter-spacing:-.055em;line-height:.9;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+  .project-hero-type{position:absolute;z-index:3;right:var(--gutter);bottom:clamp(28px,3vw,50px);color:#fff;font-size:9px;text-transform:uppercase;letter-spacing:.08em;text-align:right}
+
+  .project-detail{background:#ededed;padding:0 var(--gutter)}
+  .detail-meta{display:grid;grid-template-columns:.48fr .9fr 2fr .72fr;gap:clamp(26px,4.5vw,78px);padding:34px 0 clamp(70px,9vw,130px)}
+  .detail-meta dt{font-size:9px;color:#656565;margin-bottom:18px}.detail-meta dd{font-size:clamp(13px,1.2vw,18px);line-height:1.55}.detail-meta .summary{max-width:680px}
+  .detail-meta .summary p+p{margin-top:1.05em}
+  .detail-meta .summary ol{margin:0;padding-left:1.25em}.detail-meta .summary li+li{margin-top:.4em}
+  .detail-meta.sangthe-detail{grid-template-columns:.5fr 1.25fr .75fr}
+  .detail-meta.sangthe-detail>div:nth-child(1){grid-column:1;grid-row:1}
+  .detail-meta.sangthe-detail>div:nth-child(2){grid-column:2;grid-row:1}
+  .detail-meta.sangthe-detail>div:nth-child(4){grid-column:3;grid-row:1}
+  .detail-meta.sangthe-detail>div:nth-child(3){grid-column:1/-1;grid-row:2;padding-top:clamp(20px,3vw,44px);border-top:1px solid #d4d4d4}
+  .detail-meta.sangthe-detail .summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,8vw,140px);max-width:none}
+  .detail-meta.sangthe-detail .summary .summary-source{margin-top:1.4em;color:#6d6d6d;font-size:.9em}
+
+  .gallery{background:#080808;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;width:100%;margin:0;padding:0}
+  .gallery-item{position:relative;overflow:hidden;background:#080808;aspect-ratio:16/9;min-width:0;margin:0;padding:0}
+  .gallery-item img,.gallery-item video{display:block;width:100%;height:100%;object-fit:contain;margin:0;padding:0}
+  .gallery-item.youtube-item{background:#000}
+  .gallery-item.youtube-item.youtube-single{grid-column:1/-1}
+  .gallery-item.youtube-item iframe{display:block;width:100%;height:100%;border:0}
+  .youtube-placeholder{width:100%;height:100%;display:grid;place-items:center;background:#111;color:#777;font-size:12px;text-transform:uppercase;letter-spacing:.08em;text-align:center;padding:24px}
+  .next-project{position:relative;min-height:clamp(250px,31vw,460px);overflow:hidden;background:#080808;color:#fff;padding:clamp(48px,6vw,90px) var(--gutter);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+  .next-project-main{position:relative;z-index:3;display:inline-block}
+  .next-project small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.52);margin-bottom:10px}
+  .next-project strong{display:block;font-size:clamp(48px,7vw,108px);letter-spacing:-.055em;line-height:.9;color:#fff}
+  .all-work-link{position:relative;z-index:4;font-size:11px;font-weight:600;white-space:nowrap;padding-bottom:5px}
+  .next-project-preview{position:fixed;z-index:2400;width:clamp(190px,24vw,360px);aspect-ratio:16/9;left:0;top:0;opacity:0;pointer-events:none;transform:translate(18px,18px) scale(.94);transition:opacity .14s ease,transform .18s ease;box-shadow:0 16px 44px rgba(0,0,0,.32)}
+  .next-project-preview img{width:100%;height:100%;object-fit:cover}.next-project-preview.is-visible{opacity:1;transform:translate(18px,18px) scale(1)}
+
+  /* ---------- about route ---------- */
+  .about-route{background:#fff;color:#080808;padding:calc(var(--header-h) + clamp(70px,8vw,125px)) var(--gutter) clamp(100px,12vw,180px)}
+  .about-route-intro{max-width:1280px}.about-route .big-name{font-family:var(--funk);font-size:clamp(64px,11vw,180px);line-height:.78;letter-spacing:-.055em;margin-bottom:clamp(55px,8vw,120px)}
+  .about-route-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(320px,1.2fr);gap:clamp(60px,12vw,190px);align-items:start}
+  .about-route h1{font-size:clamp(38px,5.7vw,86px);line-height:1;letter-spacing:-.05em}
+  .about-long p{font-size:clamp(16px,1.45vw,22px);line-height:1.65}.about-long p+p{margin-top:24px}
+  .about-facts{margin-top:45px;padding-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;font-size:11px;color:#707070}.about-facts strong{display:block;color:#080808;margin-bottom:4px}
+
+  /* ---------- playground route ---------- */
+  .play-route{min-height:100svh;background:#f2b3ac;padding:calc(var(--header-h) + 65px) var(--gutter) 100px}
+  .play-route h1{font-family:var(--funk);font-size:clamp(76px,13vw,210px);line-height:.77;letter-spacing:-.055em;margin-bottom:60px}
+  .play-intro{max-width:460px;font-size:13px;margin-bottom:50px}
+  .play-collage{column-count:4;column-gap:8px;width:100%}
+  .play-media{display:block;width:100%;margin:0 0 8px;break-inside:avoid;overflow:hidden;background:#ddd}
+  .play-media img,.play-media video{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;background:#ddd}
+  .play-media video{cursor:pointer}
+  @media(max-width:1200px){.play-collage{column-count:3}}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.is-visible{opacity:1;transform:none}
+
+  /* ---------- mobile ---------- */
+  .mobile-drawer{display:none}
+  @media(max-width:800px){
+    :root{--header-h:58px}
+    .nav-left .nav-link,.nav-right{display:none}.mobile-menu-button{display:block}.site-header{grid-template-columns:1fr auto 1fr}.brand{font-size:22px}
+    .mobile-drawer{position:fixed;inset:0;z-index:1300;background:#fff;padding:28px;flex-direction:column;justify-content:center;align-items:center;gap:22px;font-size:24px}.mobile-drawer.is-open{display:flex}.mobile-close{position:absolute;top:19px;right:20px;border:0;background:none;font-size:11px}.mobile-social{display:flex;gap:18px;font-size:11px;margin-top:18px}
+    .hero-index{display:none}.hero-caption{width:76vw}
+    .section-head{align-items:start;flex-direction:column}.project-grid{grid-template-columns:1fr}.project-info{padding-bottom:18px}
+    .about-preview-grid,.about-route-grid,.project-story{grid-template-columns:1fr;gap:45px}.about-preview-copy{max-width:620px}
+    .contact-bottom{grid-template-columns:1fr}.contact-meta{text-align:left}.contact-panel{width:min(380px,94vw)}
+    .playground-badge{width:78px;height:78px}.playground-badge svg{width:72px;height:72px}.playground-badge .spark{font-size:16px}
+    .detail-meta{grid-template-columns:1fr;gap:24px}.detail-meta>div{display:grid;grid-template-columns:100px 1fr;gap:15px}.detail-meta dt{margin:0}.detail-meta.sangthe-detail{grid-template-columns:1fr}.detail-meta.sangthe-detail>div:nth-child(1),.detail-meta.sangthe-detail>div:nth-child(2),.detail-meta.sangthe-detail>div:nth-child(3),.detail-meta.sangthe-detail>div:nth-child(4){grid-column:1;grid-row:auto}.detail-meta.sangthe-detail .summary{grid-template-columns:1fr;gap:28px}.gallery{grid-template-columns:1fr}.gallery-item{aspect-ratio:16/9}
+    .project-hero-title{font-size:clamp(42px,12vw,72px)}.project-hero-type{display:none}
+    .about-facts{grid-template-columns:1fr}.play-collage{column-count:2;column-gap:6px}.play-media{margin-bottom:6px}
+  }
+  @media(max-width:480px){.play-collage{column-count:1}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+
+  /* ========== FEEDBACK 07 OVERRIDES ========== */
+  .brand{font-size:clamp(20px,1.55vw,27px)}
+
+  /* Landing: titles belong in the metadata row, not on top of thumbnails. */
+  .project-overlay-title{display:none!important}
+
+  /* Contact footer details are display text, not links. */
+  .contact-primary{font-size:clamp(13px,1.25vw,18px);gap:10px 18px}
+  .contact-primary span{display:inline-block;color:#fff;border:0;padding:0}
+
+  /* Contact drawer: large clear X, responsive email, no redundant label. */
+  .contact-panel-close{font-size:clamp(30px,2.7vw,42px);font-weight:400;line-height:.8;padding:8px 4px 14px 14px}
+  .contact-panel-main{font-size:clamp(22px,2vw,31px);width:100%}
+  .contact-panel-main .email{font-size:clamp(13px,1.25vw,19px);line-height:1.28;overflow-wrap:anywhere;word-break:break-word;margin-top:7px}
+  .contact-panel-main .phone{font-size:clamp(22px,2.1vw,32px)}
+
+  /* Cursor-follow preview appears centered ABOVE the pointer. */
+  .next-project-preview{transform:translate(-50%,-100%) scale(.94);transform-origin:50% 100%}
+  .next-project-preview.is-visible{transform:translate(-50%,-100%) scale(1)}
+
+  /* About page: editorial two-column layout with portrait/CV in the left column. */
+  .about-route{background:#fff;padding:calc(var(--header-h) + clamp(62px,7vw,105px)) var(--gutter) clamp(100px,11vw,170px)}
+  .about-editorial{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(330px,1.18fr);gap:clamp(60px,8vw,150px);align-items:start;max-width:1500px;margin:0 auto}
+  .about-statement{display:flex;flex-direction:column;align-items:flex-start}
+  .about-statement .section-kicker{margin-bottom:22px}
+  .about-portrait-block{display:flex;flex-direction:column;align-items:flex-start;gap:15px;width:min(100%,430px)}
+  .about-portrait-block img{width:min(100%,390px);aspect-ratio:2/3;object-fit:cover;object-position:center 35%;background:#111}
+  .cv-link{font-size:12px;text-decoration:underline;text-underline-offset:3px;font-style:italic}
+  .about-standard{padding-top:24px;max-width:720px}
+  .about-standard p{font-size:clamp(13px,1.08vw,17px);line-height:1.55;letter-spacing:-.015em}
+  .about-standard p+p{margin-top:20px}
+  .about-standard .about-lede{font-size:clamp(20px,1.8vw,28px);line-height:1.35;letter-spacing:-.035em;margin-bottom:26px}
+  .about-standard .about-facts{margin-top:36px}
+  .about-direct-contact{margin-top:28px;padding-top:18px;border-top:1px solid #d9d9d9;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:clamp(12px,.95vw,15px);line-height:1.4}
+  .about-direct-contact span{white-space:nowrap}
+
+  /* Playground: light grey, Bowlby One SC title, interaction retained. */
+  .play-route{background:#ececec;color:#080808;padding:calc(var(--header-h) + 72px) var(--gutter) 100px}
+  .play-heading{min-height:38vw;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:45px}
+  .play-route h1{font-family:var(--playfunk);font-size:clamp(76px,12vw,190px);line-height:.77;letter-spacing:-.055em;margin:0;max-width:920px}
+  .play-route h1 .letter.is-active{color:var(--red)}
+  .play-intro{max-width:520px;font-size:13px;margin:0}
+
+  /* Global Playground badge is visible on every route except About. */
+  #globalPlaygroundBadge[hidden]{display:none!important}
+
+  @media(max-width:800px){
+    .about-editorial,.about-personal{grid-template-columns:1fr;gap:50px}
+    .about-statement h1{font-size:clamp(52px,15vw,82px)}
+    .about-personal{padding:28px}
+    .about-portrait-block{align-items:flex-start}.about-portrait-block img{width:min(75vw,330px)}
+    .play-heading{min-height:60svh}.play-route h1{font-size:clamp(68px,20vw,120px)}
+    .next-project-preview{width:min(64vw,300px)}
+  }
+
+</style>
+</head>
+<body>
+
+<!-- COMMON HEADER — identical across landing, project, about and playground pages -->
+<header class="site-header" aria-label="Primary navigation">
+  <nav class="nav-left">
+    <button class="mobile-menu-button" id="menuOpen" type="button">Menu</button>
+    <a class="nav-link" href="index_v3.html?page=about" target="_blank" rel="noopener">About</a>
+    <a class="nav-link" href="index_v3.html#work">Work</a>
+    <button class="nav-link contact-trigger" type="button" aria-haspopup="dialog" aria-controls="contactPanel">Contact</button>
+  </nav>
+  <a class="brand" href="index_v3.html" aria-label="Nguyen Nguyen home">NGUYEN NGUYEN</a>
+  <nav class="nav-right" aria-label="Social links">
+    <a class="nav-link social-link" href="https://www.linkedin.com/in/itsnhim" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+  </nav>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+  <button class="mobile-close" id="menuClose" type="button">Close</button>
+  <a href="index_v3.html?page=about" target="_blank" rel="noopener">About ↗</a>
+  <a href="index_v3.html#work">Work</a>
+  <button class="contact-trigger" type="button">Contact</button>
+  <div class="mobile-social"><a class="social-link" href="https://www.linkedin.com/in/itsnhim" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+</div>
+
+<!-- LANDING VIEW -->
+<div id="landingView">
+  <main id="top">
+    <section class="hero" aria-label="Showreel">
+      <div class="showreel">
+        <video autoplay muted loop playsinline preload="auto" poster="media_v3_test/showreel-poster.jpg" aria-label="Nguyen Nguyen showreel">
+          <source src="media_v3_test/showreel.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Selected work / 01—04</div>
+        </div>
+      </div>
+
+      <div class="project-grid">
+        <a class="project-card reveal" href="index_v3.html?project=rattling" target="_blank" rel="noopener" data-project="rattling">
+          <div class="project-media">
+            <img class="project-poster" src="media_v3_test/rattling-thumb.jpg" alt="Rattling temporary thumbnail">
+            <video class="project-hover-video" muted loop playsinline preload="metadata"><source src="media_v3_test/rattling-hover.mp4" type="video/mp4"></video>
+          </div>
+          <div class="project-info"><span class="number">01</span><h3>Rattling</h3><span class="type">Short film / 3D animation</span></div>
+        </a>
+
+        <a class="project-card reveal" href="index_v3.html?project=bleaching" target="_blank" rel="noopener" data-project="bleaching">
+          <div class="project-media">
+            <img class="project-poster" src="media_v3_test/bleaching-thumb.jpg" alt="Bleaching temporary thumbnail">
+            <video class="project-hover-video" muted loop playsinline preload="metadata"><source src="media_v3_test/bleaching-hover.mp4" type="video/mp4"></video>
+          </div>
+          <div class="project-info"><span class="number">02</span><h3>Bleaching</h3><span class="type">Short 3D animation / critical design</span></div>
+        </a>
+
+        <a class="project-card reveal" href="index_v3.html?project=goodmorning" target="_blank" rel="noopener" data-project="goodmorning">
+          <div class="project-media">
+            <img class="project-poster" src="media_v3_test/goodmorning-thumb.jpg" alt="Good Morning temporary thumbnail">
+            <video class="project-hover-video" muted loop playsinline preload="metadata"><source src="media_v3_test/goodmorning-hover.mp4" type="video/mp4"></video>
+          </div>
+          <div class="project-info"><span class="number">03</span><h3>Good Morning</h3><span class="type">Motion graphic</span></div>
+        </a>
+
+        <a class="project-card reveal" href="index_v3.html?project=sangthe" target="_blank" rel="noopener" data-project="sangthe">
+          <div class="project-media">
+            <img class="project-poster" src="media_v3_test/sangthe-thumb.jpg" alt="Sang The temporary thumbnail">
+            <video class="project-hover-video" muted loop playsinline preload="metadata"><source src="media_v3_test/sangthe-hover.mp4" type="video/mp4"></video>
+          </div>
+          <div class="project-info"><span class="number">04</span><h3>Sang The</h3><span class="type">3D Procedural Animation</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="about-preview" id="about-preview">
+      <div class="about-preview-grid">
+        <div class="reveal"><div class="section-kicker" style="color:#777">About / Nguyen Nguyen</div><h2 class="letter-play">Generalist in tools. Specific in feeling.</h2></div>
+        <div class="about-preview-copy reveal">
+          <p>I’m a 3D Generalist and Motion Designer specialising in design, animation and visual storytelling. My work explores atmospheric environments, organic motion and dreamlike visual storytelling, often balancing subtle movement with playful experimentation. Using Cinema 4D as my main tool, I work across animation, lighting, simulation and look development to transform simple ideas into distinctive visual experiences.</p>
+          <a class="read-more" href="index_v3.html?page=about" target="_blank" rel="noopener">Read more about me ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div>
+        <h2 class="letter-play reveal">Feel free to get in touch.</h2>
+        <div class="contact-primary reveal">
+          <span>nguyenthaonguyen1707@gmail.com</span>
+          <span>+61 422888717</span>
+        </div>
+      </div>
+      <div class="contact-bottom reveal">
+        <div class="contact-links"><a class="social-link" href="https://www.instagram.com/its.nhim_art/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a class="social-link" href="https://www.linkedin.com/in/itsnhim" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="social-link" href="https://www.itsnhim.com/" target="_blank" rel="noopener noreferrer">Vimeo ↗</a></div>
+        <div class="contact-meta">Nguyen Nguyen · 3D Generalist / Motion Designer · 2026</div>
+      </div>
+    </section>
+  </main>
+
+</div>
+
+<!-- GLOBAL PLAYGROUND BADGE — shown on every route except About -->
+<a class="playground-badge" id="globalPlaygroundBadge" href="index_v3.html?page=playground" target="_blank" rel="noopener" aria-label="Open playground in a new tab">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="globalCirclePath" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs><text fill="white" font-family="Poppins, Arial" font-size="9.5" font-weight="700" letter-spacing="1.2"><textPath href="#globalCirclePath">PLAYGROUND · EXPERIMENTS · PLAYGROUND · </textPath></text></svg><span class="spark">✦</span>
+</a>
+
+<!-- CONTACT DRAWER — shared by every page -->
+<div class="contact-backdrop" id="contactBackdrop" aria-hidden="true"></div>
+<aside class="contact-panel" id="contactPanel" role="dialog" aria-modal="true" aria-label="Contact Nguyen Nguyen" aria-hidden="true">
+  <button class="contact-panel-close" id="contactPanelClose" type="button" aria-label="Close contact panel">×</button>
+  <div class="contact-panel-main">
+    <a class="phone" href="tel:+61422888717">+61 422888717</a>
+    <a class="email" href="mailto:nguyenthaonguyen1707@gmail.com">nguyenthaonguyen1707@gmail.com</a>
+  </div>
+  <div>
+    <div class="contact-panel-label">Online</div>
+    <nav class="contact-panel-social" aria-label="Contact social links">
+      <a class="social-link" href="https://www.instagram.com/its.nhim_art/" target="_blank" rel="noopener noreferrer">↗ Instagram</a>
+      <a class="social-link" href="https://www.linkedin.com/in/itsnhim" target="_blank" rel="noopener noreferrer">↗ LinkedIn</a>
+      <a class="social-link" href="https://www.itsnhim.com/" target="_blank" rel="noopener noreferrer">↗ Vimeo</a>
+    </nav>
+  </div>
+</aside>
+
+<!-- PROJECT ROUTE: same index_v3.html, opened with ?project=... -->
+<div class="route-page" id="projectRoute" hidden>
+  <main>
+    <section class="project-hero">
+      <img id="routeHeroPoster" src="" alt="">
+      <video id="routeHeroVideo" autoplay muted loop playsinline preload="auto"></video>
+      <h1 class="project-hero-title" id="routeHeroTitle">Rattling</h1>
+      <div class="project-hero-type" id="routeHeroType">Short film / 3D animation</div>
+    </section>
+
+    <section class="project-detail">
+      <dl class="detail-meta">
+        <div><dt>Year</dt><dd id="routeYear"></dd></div>
+        <div><dt>Software</dt><dd id="routeSoftware"></dd></div>
+        <div><dt>Project details</dt><dd class="summary" id="routeSummary"></dd></div>
+        <div><dt>Type</dt><dd id="routeType"></dd></div>
+      </dl>
+    </section>
+
+    <section class="gallery" id="routeGallery" aria-label="Project image and video gallery"></section>
+    <section class="next-project" aria-label="Next project">
+      <a class="next-project-main" id="nextProjectLink" href="#">
+        <small>Next project</small><strong id="nextProjectName"></strong>
+      </a>
+      <a class="all-work-link" href="index_v3.html#work">All work ↗</a>
+      <div class="next-project-preview" id="nextProjectPreview"><img id="nextProjectPreviewImg" src="" alt=""></div>
+    </section>
+  </main>
+</div>
+
+<!-- ABOUT ROUTE: same index_v3.html, opened with ?page=about -->
+<div class="route-page" id="aboutRoute" hidden>
+  <main class="about-route">
+    <section class="about-editorial">
+      <div class="about-statement">
+        <div class="section-kicker">About / Nguyen Nguyen</div>
+        <div class="about-portrait-block">
+          <img src="media_v3_test/nguyen-portrait.png" alt="Portrait of Nguyen Thao Nguyen">
+          <a class="cv-link" href="Nguyen-Thao-Nguyen-Resume-2026.pdf" download>Download my CV ↗</a>
+        </div>
+      </div>
+      <div class="about-standard">
+        <p class="about-lede">I’m Nguyen Nguyen, a 3D Motion Designer exploring storytelling through movement, atmosphere, and digital environments.</p>
+        <p>I’m particularly drawn to dreamlike imagery and organic motion with small vibrations, drifting forms, environmental changes, and subtle movements that can make a digital world feel alive. My work often sits somewhere between the familiar and the surreal, creating moments that may not behave realistically but still feel believable within their own visual world.</p>
+        <p>I mainly work with Cinema 4D across modelling, lighting, animation, simulation, and look development, using Octane and After Effects to shape the final image.</p>
+        <p>Curiosity drives a lot of my process. I like experimenting with unfamiliar tools and workflows, breaking things, rebuilding them, and seeing what unexpected visual ideas come out of the process.</p>
+        <div class="about-facts">
+          <div><strong>Based</strong>Melbourne, Australia</div>
+          <div><strong>Practice</strong>3D · Motion · Interactive</div>
+          <div><strong>Primary tools</strong>Cinema 4D · Octane · After Effects</div>
+          <div><strong>Focus</strong>Environment-led storytelling · organic motion</div>
+        </div>
+        <div class="about-direct-contact" aria-label="Contact details">
+          <span>nguyenthaonguyen1707@gmail.com</span>
+          <span>+61 422888717</span>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+</div>
+
+<!-- PLAYGROUND ROUTE: not rendered on the landing page -->
+<div class="route-page" id="playRoute" hidden>
+  <main class="play-route">
+    <section class="play-heading">
+      <h1 class="letter-play">PLAY GROUND</h1>
+      <p class="play-intro">Experiments, motion tests and works that do not need a full case study.</p>
+    </section>
+    <div class="play-collage" id="playCollage" aria-label="Playground image and video collage"></div>
+  </main>
+</div>
+
+
+<script>
+  /* Project gallery media naming convention:
+     <project>_image_01.jpg, <project>_video_01.mp4, etc.
+     Project gallery assets are designed for 1920x1080 (16:9) media.
+     Playground media uses playground_image_01.jpg / playground_video_01.mp4
+     and preserves each source file's original aspect ratio. */
+  const projectData={
+    rattling:{
+      count:'01 / 04',year:'2026',software:'Cinema 4D · Octane Render · Photoshop · Houdini · Premiere Pro · After Effects',title:'Rattling',type:'Short film / 3D animation',slug:'rattling',next:'bleaching',
+      description:[
+        'Completed during my Master’s study, Rattling is a short 3D animated film following the seemingly random journey of a small green rock across a desert landscape. Moved by weather, animals, and environmental events, the rock is gradually carried toward a distant lake, where its hidden purpose is revealed: it contains a seed that eventually grows into a tree.',
+        'The film explores how chance encounters and seemingly unrelated events can become interconnected over time, creating a narrative inspired by the butterfly effect. Rather than relying on dialogue or a character with clear intentions, the environment itself becomes the main force driving the story.',
+        'The project also experiments with an AI-assisted 3D workflow, using generated imagery for visual references and matte painting of static environmental elements. This allowed more production time to be focused on animation, pacing, and storytelling while exploring how AI tools can support an independent 3D animation process.'
+      ],
+      youtube:['https://youtu.be/K0C7DGeL5HE'],
+      gallery:[
+        {type:'image',src:'media_v3_test/rattling_image_01.jpg'},
+        {type:'video',src:'media_v3_test/rattling_video_01.mp4'},
+        {type:'image',src:'media_v3_test/rattling_image_02.jpg'},
+        {type:'image',src:'media_v3_test/rattling_image_03.jpg'},
+        {type:'image',src:'media_v3_test/rattling_image_04.jpg'},
+        {type:'image',src:'media_v3_test/rattling_image_05.jpg'},
+        {type:'image',src:'media_v3_test/rattling_image_06.jpg'},
+        {type:'image',src:'media_v3_test/rattling_image_07.jpg'}
+      ]
+    },
+    bleaching:{
+      count:'02 / 04',year:'2025',software:'Cinema 4D · Octane Render · Photoshop · Premiere Pro · After Effects',title:'Bleaching',type:'Short 3D animation / critical design',slug:'bleaching',next:'goodmorning',
+      description:[
+        'Completed during my Master’s study, Bleaching is a short 3D animated film exploring coral bleaching through the visual language of advertising. The project reimagines environmental destruction as a luxury whitening commercial, presenting pollutants as desirable “active ingredients” that gradually remove colour and life from a coral reef.',
+        'Using polished product visuals, commercial-style motion, and an exaggerated advertising soundscape, the film creates an uncomfortable contrast between cheerful presentation and ecological collapse. It concludes with a nearly lifeless reef and the claim “99%,” parodying the effectiveness claims commonly used in cleaning and cosmetic advertising.',
+        'The project explores how 3D animation can appropriate familiar commercial aesthetics to critique consumer culture and its environmental consequences.'
+      ],
+      youtube:['https://youtu.be/3aX5RnszBnY','https://youtu.be/Y00OxvlRk1c'],
+      gallery:[
+        {type:'video',src:'media_v3_test/bleaching_video_01.mp4'},
+        {type:'video',src:'media_v3_test/bleaching_video_02.mp4'},
+        {type:'image',src:'media_v3_test/bleaching_image_01.jpg'},
+        {type:'image',src:'media_v3_test/bleaching_image_02.jpg'},
+        {type:'image',src:'media_v3_test/bleaching_image_03.jpg'},
+        {type:'image',src:'media_v3_test/bleaching_image_04.jpg'},
+        {type:'image',src:'media_v3_test/bleaching_image_05.jpg'},
+        {type:'image',src:'media_v3_test/bleaching_image_06.jpg'}
+      ]
+    },
+    goodmorning:{
+      count:'03 / 04',year:'2024',software:'Cinema 4D · After Effects · Octane Render',title:'Good Morning',type:'Motion graphic',slug:'goodmorning',next:'sangthe',
+      description:[
+        'This is my first Cinema 4D project, set in an office space—likely belonging to a small, single-owner company—surrounded by uplifting notes reminding us that everything will be okay one day.',
+        'From my personal experience, the MoGraph module in Cinema 4D is incredibly useful for creating dynamic animations with just a few simple keyframes. When it comes to materials and colours, I find it challenging to strike the right balance between theme, colour grading, mood, and tone. However, I often enhance the final image further through Photoshop or After Effects. This project reflects my perspective while transitioning from Blender to Cinema 4D.'
+      ],
+      youtube:['https://youtu.be/Kzp8TVKH16I'],
+      gallery:[
+        {type:'image',src:'media_v3_test/goodmorning_image_01.png'},
+        {type:'image',src:'media_v3_test/goodmorning_image_02.png'},
+        {type:'image',src:'media_v3_test/goodmorning_image_03.png'},
+        {type:'image',src:'media_v3_test/goodmorning_image_04.png'},
+        {type:'image',src:'media_v3_test/goodmorning_image_05.png'},
+        {type:'image',src:'media_v3_test/goodmorning_image_06.jpg'},
+        {type:'image',src:'media_v3_test/goodmorning_image_07.png'},
+        {type:'image',src:'media_v3_test/goodmorning_image_08.png'},
+        {type:'image',src:'media_v3_test/goodmorning_image_09.png'},
+        {type:'image',src:'media_v3_test/goodmorning_image_10.jpg'},
+        {type:'image',src:'media_v3_test/goodmorning_image_11.jpg'},
+        {type:'image',src:'media_v3_test/goodmorning_image_12.jpg'}
+      ]
+    },
+    sangthe:{
+      count:'04 / 04',year:'2024',software:'Blender · Photoshop · Premiere Pro',title:'Sang The',type:'3D Procedural Animation',slug:'sangthe',next:'rattling',
+      descriptionLeft:[
+        'This is my major project (capstone) in my bachelor program. My aim is to make a breakthrough, a highlight work in my portfolio. I want to employ the romantics in my artwork and make viewers feel a sense of awe.',
+        'This project, inspired by the myth of Genesis Creation, is a procedural animation illustrating nature through the complexity of growth, the sense of beauty, and the grandiosity of natural life.',
+        'In the Genesis creation story, a supreme being is believed to have created the world in six days and rested on the seventh day, and the project’s story is based on that.'
+      ],
+      descriptionRight:[
+        'On day one, God commanded for light to come out before proceeding to separate the light from the darkness.',
+        'On the second day, God parted the sky from the waters, gathering the waters at one place for it to become the sea.',
+        'On the third day, the Supreme Being created all the greenery and vegetation on the dry land.',
+        'On the fourth day, God created the Sun, moon and all the stars that fill our cosmos.',
+        'Satisfied with the progress of his creation, God went on to create all the sea and land animals on the fifth day.',
+        'On the sixth day, God created the first man, Adam, in his own image. And from the rib of Adam, God created the first woman, Eve, to serve as a companion of Adam.',
+        'Exhausted by the sheer amount of work, God rested on the seventh day.'
+      ],
+      descriptionSource:'World History Edu',
+      youtube:['https://youtu.be/RbkCfJUFE1Y','https://youtu.be/sqoOxHUhOic'],
+      gallery:[
+        {type:'video',src:'media_v3_test/sangthe_video_01.mp4'},
+        {type:'video',src:'media_v3_test/sangthe_video_02.mp4'},
+        {type:'video',src:'media_v3_test/sangthe_video_03.mp4'},
+        {type:'video',src:'media_v3_test/sangthe_video_04.mp4'},
+        {type:'video',src:'media_v3_test/sangthe_video_05.mp4'},
+        {type:'video',src:'media_v3_test/sangthe_video_06.mp4'},
+        {type:'video',src:'media_v3_test/sangthe_video_07.mp4'},
+        {type:'video',src:'media_v3_test/sangthe_video_08.mp4'},
+      ]
+    }
+  };
+
+
+  /* YouTube links: paste normal youtube.com/watch?v=... or youtu.be/... URLs above.
+     They are rendered before each project's local gallery. */
+  function youtubeEmbedUrl(raw){
+    if(!raw||raw.startsWith('PASTE_'))return '';
+    try{
+      const u=new URL(raw);
+      let id='';
+      if(u.hostname.includes('youtu.be')) id=u.pathname.split('/').filter(Boolean)[0]||'';
+      else if(u.pathname.startsWith('/shorts/')) id=u.pathname.split('/')[2]||'';
+      else if(u.pathname.startsWith('/embed/')) id=u.pathname.split('/')[2]||'';
+      else id=u.searchParams.get('v')||'';
+      return id?`https://www.youtube.com/embed/${id}?rel=0&modestbranding=1`:'';
+    }catch(e){return ''}
+  }
+
+  /* Playground: 10 images + 12 videos. Keep the source media at its original
+     aspect ratio; the column collage does not crop or force a fixed ratio. */
+  const playgroundMedia=[
+    {type:'image',src:'media_v3_test/playground_image_01.jpg'},
+    {type:'video',src:'media_v3_test/playground_video_01.mp4'},
+    {type:'image',src:'media_v3_test/playground_image_02.jpg'},
+    {type:'video',src:'media_v3_test/playground_video_02.mp4'},
+    {type:'video',src:'media_v3_test/playground_video_03.mp4'},
+    {type:'image',src:'media_v3_test/playground_image_03.jpg'},
+    {type:'video',src:'media_v3_test/playground_video_04.mp4'},
+    {type:'image',src:'media_v3_test/playground_image_04.jpg'},
+    {type:'video',src:'media_v3_test/playground_video_05.mp4'},
+    {type:'image',src:'media_v3_test/playground_image_05.jpg'},
+    {type:'video',src:'media_v3_test/playground_video_06.mp4'},
+    {type:'video',src:'media_v3_test/playground_video_07.mp4'},
+    {type:'image',src:'media_v3_test/playground_image_06.jpg'},
+    {type:'video',src:'media_v3_test/playground_video_08.mp4'},
+    {type:'image',src:'media_v3_test/playground_image_07.jpg'},
+    {type:'video',src:'media_v3_test/playground_video_09.mp4'},
+    {type:'image',src:'media_v3_test/playground_image_08.jpg'},
+    {type:'video',src:'media_v3_test/playground_video_10.mp4'},
+    {type:'video',src:'media_v3_test/playground_video_11.mp4'},
+    {type:'image',src:'media_v3_test/playground_image_09.jpg'},
+    {type:'video',src:'media_v3_test/playground_video_12.mp4'},
+    {type:'image',src:'media_v3_test/playground_image_10.jpg'},
+    {type:'image',src:'media_v3_test/playground_image_11.jpg'},
+    {type:'image',src:'media_v3_test/playground_image_12.jpg'},
+    {type:'video',src:'media_v3_test/playground_video_13.mp4'},
+    {type:'video',src:'media_v3_test/playground_video_14.mp4'},
+    {type:'video',src:'media_v3_test/playground_video_15.mp4'},
+    {type:'video',src:'media_v3_test/playground_video_16.mp4'}
+  ];
+
+  /* Keep each word intact while retaining exact-letter hover.
+     Only the one letter directly under the pointer can become active. */
+  let activeLetter=null;
+  function prepareLetters(root=document){
+    const targets=[];
+    if(root instanceof Element&&root.matches('.letter-play'))targets.push(root);
+    targets.push(...root.querySelectorAll('.letter-play'));
+    targets.forEach(el=>{
+      if(el.dataset.lettersReady)return;
+      const original=el.textContent.trim();
+      el.setAttribute('aria-label',original);
+      el.textContent='';
+      const words=original.split(/\s+/);
+      words.forEach((wordText,wordIndex)=>{
+        const word=document.createElement('span');word.className='word';word.setAttribute('aria-hidden','true');
+        [...wordText].forEach(ch=>{const letter=document.createElement('span');letter.className='letter';letter.textContent=ch;word.appendChild(letter)});
+        el.appendChild(word);
+      });
+      el.dataset.lettersReady='true';
+    });
+  }
+
+  document.addEventListener('pointermove',e=>{
+    const target=document.elementFromPoint(e.clientX,e.clientY);
+    const next=target?.classList?.contains('letter')?target:null;
+    if(next===activeLetter)return;
+    if(activeLetter)activeLetter.classList.remove('is-active');
+    activeLetter=next;
+    if(activeLetter)activeLetter.classList.add('is-active');
+  },{passive:true});
+  document.addEventListener('pointerleave',()=>{if(activeLetter)activeLetter.classList.remove('is-active');activeLetter=null});
+
+  /* thumbnail hover video: play only on hover, reset to poster on leave */
+  document.querySelectorAll('.project-card').forEach(card=>{
+    const video=card.querySelector('.project-hover-video');
+    if(!video)return;
+    const start=()=>{video.currentTime=0;const p=video.play();if(p&&p.then)p.then(()=>card.classList.add('video-active')).catch(()=>{})};
+    const stop=()=>{card.classList.remove('video-active');video.pause();try{video.currentTime=0}catch(e){}};
+    card.addEventListener('pointerenter',start);
+    card.addEventListener('pointerleave',stop);
+    card.addEventListener('blur',stop,true);
+  });
+
+  /* route handling keeps this as ONE index_v3.html file while About, Playground
+     and projects still open in separate browser tabs. */
+  const params=new URLSearchParams(location.search);
+  const projectKey=params.get('project');
+  const page=params.get('page');
+  const landing=document.getElementById('landingView');
+  const projectRoute=document.getElementById('projectRoute');
+  const aboutRoute=document.getElementById('aboutRoute');
+  const playRoute=document.getElementById('playRoute');
+  const globalPlaygroundBadge=document.getElementById('globalPlaygroundBadge');
+
+  function showProject(key){
+    const d=projectData[key];if(!d)return;
+    landing.hidden=true;projectRoute.hidden=false;
+    document.title=`${d.title} — Nguyen Nguyen`;
+    document.getElementById('routeHeroTitle').textContent=d.title;
+    document.getElementById('routeHeroType').textContent=d.type;
+    document.getElementById('routeYear').textContent=d.year;
+    document.getElementById('routeSoftware').textContent=d.software;
+    document.getElementById('routeType').textContent=d.type;
+    const detailMeta=document.querySelector('.detail-meta');
+    const summary=document.getElementById('routeSummary');
+    detailMeta.classList.toggle('sangthe-detail',key==='sangthe');
+    if(key==='sangthe'){
+      summary.classList.add('is-two-column');
+      const left=d.descriptionLeft.map(p=>`<p>${p}</p>`).join('');
+      const right=`<div><ol>${d.descriptionRight.map(item=>`<li>${item}</li>`).join('')}</ol><p class="summary-source">— ${d.descriptionSource}</p></div>`;
+      summary.innerHTML=`<div>${left}</div>${right}`;
+    }else{
+      summary.classList.remove('is-two-column');
+      summary.innerHTML=d.description.map(p=>`<p>${p}</p>`).join('');
+    }
+    const poster=document.getElementById('routeHeroPoster');poster.src=`media_v3_test/${d.slug}-hero.jpg`;poster.alt=`${d.title} temporary project hero`;
+    const heroVideo=document.getElementById('routeHeroVideo');heroVideo.innerHTML=`<source src="media_v3_test/${d.slug}-hero.mp4" type="video/mp4">`;heroVideo.load();heroVideo.play().catch(()=>{});
+    const gallery=document.getElementById('routeGallery');
+    const youtubeItems=(d.youtube||[]).map((url,index)=>{
+      const embed=youtubeEmbedUrl(url);
+      const single=(d.youtube||[]).length===1?' youtube-single':'';
+      if(!embed)return `<figure class="gallery-item youtube-item${single}"><div class="youtube-placeholder">YouTube video ${String(index+1).padStart(2,'0')}<br>Paste URL in projectData</div></figure>`;
+      return `<figure class="gallery-item youtube-item${single}"><iframe src="${youtubeEmbedUrl(url)}"title="YouTube video player"frameborder="0"referrerpolicy="strict-origin-when-cross-origin"allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"allowfullscreen></iframe></figure>`;
+    });
+    const localItems=d.gallery.map((item,index)=>{
+      if(item.type==='video'){
+        return `<figure class="gallery-item"><video autoplay muted loop playsinline preload="metadata"><source src="${item.src}" type="video/mp4"></video></figure>`;
+      }
+      return `<figure class="gallery-item"><img src="${item.src}" alt="${d.title} gallery image ${index+1}" loading="lazy"></figure>`;
+    });
+    gallery.innerHTML=[...youtubeItems,...localItems].join('');
+    const next=projectData[d.next];const nextLink=document.getElementById('nextProjectLink');nextLink.href=`index_v3.html?project=${d.next}`;
+    const nextName=document.getElementById('nextProjectName');nextName.textContent=next.title;
+    const nextPreview=document.getElementById('nextProjectPreview');const nextPreviewImg=document.getElementById('nextProjectPreviewImg');nextPreviewImg.src=`media_v3_test/${next.slug}-thumb.jpg`;nextPreviewImg.alt=`${next.title} thumbnail`;
+    const positionNextPreview=e=>{
+      const rect=nextPreview.getBoundingClientRect();
+      const half=Math.max(rect.width/2,95);
+      const x=Math.max(half+12,Math.min(e.clientX,window.innerWidth-half-12));
+      const y=Math.max(rect.height+24,e.clientY-18);
+      nextPreview.style.left=`${x}px`;
+      nextPreview.style.top=`${y}px`;
+    };
+    const showNextPreview=e=>{positionNextPreview(e);nextPreview.classList.add('is-visible')};const hideNextPreview=()=>nextPreview.classList.remove('is-visible');
+    nextName.addEventListener('pointerenter',showNextPreview);nextName.addEventListener('pointermove',positionNextPreview);nextName.addEventListener('pointerleave',hideNextPreview);nextLink.addEventListener('blur',hideNextPreview,true);
+  }
+
+  if(projectKey&&projectData[projectKey])showProject(projectKey);
+  else if(page==='about'){landing.hidden=true;aboutRoute.hidden=false;document.title='About — Nguyen Nguyen'}
+  else if(page==='playground'){
+    landing.hidden=true;playRoute.hidden=false;document.title='Playground — Nguyen Nguyen';
+    const playCollage=document.getElementById('playCollage');
+    if(playCollage){
+      playCollage.innerHTML=playgroundMedia.map((item,index)=>item.type==='video'
+        ?`<figure class="play-media"><video autoplay muted loop playsinline preload="metadata" aria-label="Playground video ${index+1}"><source src="${item.src}" type="video/mp4"></video></figure>`
+        :`<figure class="play-media"><img src="${item.src}" alt="Playground image ${index+1}" loading="lazy"></figure>`
+      ).join('');
+    }
+  }
+
+  /* Playground badge appears on landing, project and Playground; never on About. */
+  if(globalPlaygroundBadge) globalPlaygroundBadge.hidden=(page==='about');
+
+  prepareLetters();
+
+  /* reveal */
+  const revealEls=document.querySelectorAll('.reveal');
+  if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.1});revealEls.forEach(el=>io.observe(el))}else revealEls.forEach(el=>el.classList.add('is-visible'));
+
+  /* mobile menu */
+  const mobileDrawer=document.getElementById('mobileDrawer'),menuOpen=document.getElementById('menuOpen'),menuClose=document.getElementById('menuClose');
+  let closeMenu=()=>{};
+  if(menuOpen&&menuClose){closeMenu=()=>{mobileDrawer.classList.remove('is-open');mobileDrawer.setAttribute('aria-hidden','true')};menuOpen.addEventListener('click',()=>{mobileDrawer.classList.add('is-open');mobileDrawer.setAttribute('aria-hidden','false');menuClose.focus()});menuClose.addEventListener('click',closeMenu);mobileDrawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu))}
+
+  /* contact drawer */
+  const contactPanel=document.getElementById('contactPanel'),contactBackdrop=document.getElementById('contactBackdrop'),contactPanelClose=document.getElementById('contactPanelClose');
+  const openContact=()=>{if(!contactPanel)return;contactPanel.classList.add('is-open');contactBackdrop.classList.add('is-open');contactPanel.setAttribute('aria-hidden','false');contactBackdrop.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';contactPanelClose.focus()};
+  const closeContact=()=>{if(!contactPanel)return;contactPanel.classList.remove('is-open');contactBackdrop.classList.remove('is-open');contactPanel.setAttribute('aria-hidden','true');contactBackdrop.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+  document.querySelectorAll('.contact-trigger').forEach(btn=>btn.addEventListener('click',()=>{closeMenu?.();openContact()}));
+  contactPanelClose?.addEventListener('click',closeContact);contactBackdrop?.addEventListener('click',closeContact);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeContact()});
+
+</script>
+</body>
+</html>
