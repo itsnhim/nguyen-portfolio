@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nguyen Nguyen — 3D Generalist & Motion Designer</title>
-<meta name="description" content="Nguyen Nguyen is a 3D generalist and motion designer working across stylised animation, environment-led storytelling and experimental motion.">
+<title>Nguyen Nguyen — 3D Motion Designer</title>
+<meta name="description" content="Nguyen Nguyen is a 3D Motion Designer exploring storytelling through movement, atmosphere, digital environments, and experimental AI-assisted workflows.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Limelight&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -61,6 +61,14 @@
   .sound-pill{position:absolute;z-index:2;right:var(--gutter);top:calc(var(--header-h) + 10px);color:#fff;font-size:9px;text-transform:uppercase;letter-spacing:.07em;display:flex;align-items:center;gap:7px}
   .sound-bars{display:flex;align-items:flex-end;gap:2px;height:11px}.sound-bars i{display:block;width:2px;background:#fff;animation:bars .8s ease-in-out infinite alternate}.sound-bars i:nth-child(1){height:4px}.sound-bars i:nth-child(2){height:10px;animation-delay:.15s}.sound-bars i:nth-child(3){height:6px;animation-delay:.3s}@keyframes bars{to{height:3px}}
 
+  /* ---------- full showreel / YouTube ---------- */
+  .full-reel{background:#fff;color:var(--ink);padding:clamp(70px,8vw,120px) var(--gutter)}
+  .full-reel-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:clamp(22px,3vw,40px)}
+  .full-reel-title{font-size:clamp(34px,5vw,76px);line-height:.96;letter-spacing:-.05em;font-weight:700}
+  .full-reel-link{font-size:11px;font-weight:600;white-space:nowrap;border-bottom:1px solid currentColor;padding-bottom:3px}
+  .full-reel-frame{width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+  .full-reel-frame iframe{display:block;width:100%;height:100%;border:0}
+
   /* ---------- intro / letter interaction ---------- */
   .letter-play .word{display:inline-block;white-space:nowrap}
   .letter-play .word:not(:last-child){margin-right:.24em}
@@ -115,7 +123,7 @@
   /* ---------- playground badge (landing only) ---------- */
   .playground-badge{position:fixed;right:18px;bottom:18px;z-index:900;width:96px;height:96px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.15);transition:transform .22s ease}
   .playground-badge:hover{transform:scale(1.065) rotate(2deg)}
-  .playground-badge svg{position:absolute;inset:3px;width:90px;height:90px;animation:spinBadge 14s linear infinite}.playground-badge .spark{font-family:var(--funk);font-size:20px;transform:rotate(-8deg)}
+  .playground-badge svg{position:absolute;inset:2px;width:92px;height:92px;animation:spinBadge 14s linear infinite;overflow:visible}.playground-badge .spark{font-family:var(--funk);font-size:20px;transform:rotate(-8deg)}
   @keyframes spinBadge{to{transform:rotate(360deg)}}
 
   /* ---------- route pages ---------- */
@@ -182,10 +190,11 @@
     .nav-left .nav-link,.nav-right{display:none}.mobile-menu-button{display:block}.site-header{grid-template-columns:1fr auto 1fr}.brand{font-size:22px}
     .mobile-drawer{position:fixed;inset:0;z-index:1300;background:#fff;padding:28px;flex-direction:column;justify-content:center;align-items:center;gap:22px;font-size:24px}.mobile-drawer.is-open{display:flex}.mobile-close{position:absolute;top:19px;right:20px;border:0;background:none;font-size:11px}.mobile-social{display:flex;gap:18px;font-size:11px;margin-top:18px}
     .hero-index{display:none}.hero-caption{width:76vw}
+    .full-reel-head{align-items:flex-start;flex-direction:column;gap:14px}
     .section-head{align-items:start;flex-direction:column}.project-grid{grid-template-columns:1fr}.project-info{padding-bottom:18px}
     .about-preview-grid,.about-route-grid,.project-story{grid-template-columns:1fr;gap:45px}.about-preview-copy{max-width:620px}
     .contact-bottom{grid-template-columns:1fr}.contact-meta{text-align:left}.contact-panel{width:min(380px,94vw)}
-    .playground-badge{width:78px;height:78px}.playground-badge svg{width:72px;height:72px}.playground-badge .spark{font-size:16px}
+    .playground-badge{width:78px;height:78px}.playground-badge svg{width:74px;height:74px}.playground-badge .spark{font-size:16px}
     .detail-meta{grid-template-columns:1fr;gap:24px}.detail-meta>div{display:grid;grid-template-columns:100px 1fr;gap:15px}.detail-meta dt{margin:0}.detail-meta.sangthe-detail{grid-template-columns:1fr}.detail-meta.sangthe-detail>div:nth-child(1),.detail-meta.sangthe-detail>div:nth-child(2),.detail-meta.sangthe-detail>div:nth-child(3),.detail-meta.sangthe-detail>div:nth-child(4){grid-column:1;grid-row:auto}.detail-meta.sangthe-detail .summary{grid-template-columns:1fr;gap:28px}.gallery{grid-template-columns:1fr}.gallery-item{aspect-ratio:16/9}
     .project-hero-title{font-size:clamp(42px,12vw,72px)}.project-hero-type{display:none}
     .about-facts{grid-template-columns:1fr}.play-collage{column-count:2;column-gap:6px}.play-media{margin-bottom:6px}
@@ -286,6 +295,25 @@
       </div>
     </section>
 
+    <section class="full-reel" aria-labelledby="fullReelTitle">
+      <div class="full-reel-head reveal">
+        <div>
+          <div class="section-kicker" style="color:#777">Showreel / Full cut</div>
+          <h2 class="full-reel-title" id="fullReelTitle">Watch the full showreel.</h2>
+        </div>
+        <a class="full-reel-link" href="https://youtu.be/8DaRTHNASE0?si=JyodCuDWbCWe2hWn" target="_blank" rel="noopener noreferrer">View on YouTube ↗</a>
+      </div>
+      <div class="full-reel-frame reveal">
+        <iframe
+          src="https://www.youtube.com/embed/8DaRTHNASE0?rel=0&modestbranding=1"
+          title="Nguyen Nguyen showreel on YouTube"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+    </section>
+
     <section class="work" id="work">
       <div class="section-head reveal">
         <div>
@@ -332,7 +360,7 @@
       <div class="about-preview-grid">
         <div class="reveal"><div class="section-kicker" style="color:#777">About / Nguyen Nguyen</div><h2 class="letter-play">Generalist in tools. Specific in feeling.</h2></div>
         <div class="about-preview-copy reveal">
-          <p>I’m a 3D Generalist and Motion Designer specialising in design, animation and visual storytelling. My work explores atmospheric environments, organic motion and dreamlike visual storytelling, often balancing subtle movement with playful experimentation. Using Cinema 4D as my main tool, I work across animation, lighting, simulation and look development to transform simple ideas into distinctive visual experiences.</p>
+          <p>I’m Nguyen Nguyen, a 3D Motion Designer exploring storytelling through movement, atmosphere, and digital environments. My work is drawn to dreamlike imagery, organic motion, and experimentation, supported by a systematic production approach.</p>
           <a class="read-more" href="/?page=about" target="_blank" rel="noopener">Read more about me ↗</a>
         </div>
       </div>
@@ -348,7 +376,7 @@
       </div>
       <div class="contact-bottom reveal">
         <div class="contact-links"><a class="social-link" href="https://www.instagram.com/its.nhim_art/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a class="social-link" href="https://www.linkedin.com/in/itsnhim" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="social-link" href="https://www.itsnhim.com/" target="_blank" rel="noopener noreferrer">Vimeo ↗</a></div>
-        <div class="contact-meta">Nguyen Nguyen · 3D Generalist / Motion Designer · 2026</div>
+        <div class="contact-meta">Nguyen Nguyen · 3D Motion Designer · 2026</div>
       </div>
     </section>
   </main>
@@ -357,7 +385,7 @@
 
 <!-- GLOBAL PLAYGROUND BADGE — shown on every route except About -->
 <a class="playground-badge" id="globalPlaygroundBadge" href="/?page=playground" target="_blank" rel="noopener" aria-label="Open playground in a new tab">
-  <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="globalCirclePath" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs><text fill="white" font-family="Poppins, Arial" font-size="9.5" font-weight="700" letter-spacing="1.2"><textPath href="#globalCirclePath">PLAYGROUND · EXPERIMENTS · PLAYGROUND · </textPath></text></svg><span class="spark">✦</span>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="globalCirclePath" d="M50,50 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0"/></defs><text fill="white" font-family="Poppins, Arial" font-size="8.4" font-weight="700" letter-spacing=".9"><textPath href="#globalCirclePath" startOffset="3%">PLAYGROUND · EXPERIMENTS ·</textPath></text></svg><span class="spark">✦</span>
 </a>
 
 <!-- CONTACT DRAWER — shared by every page -->
@@ -423,10 +451,10 @@
         <p class="about-lede">I’m Nguyen Nguyen, a 3D Motion Designer exploring storytelling through movement, atmosphere, and digital environments.</p>
         <p>I’m particularly drawn to dreamlike imagery and organic motion with small vibrations, drifting forms, environmental changes, and subtle movements that can make a digital world feel alive. My work often sits somewhere between the familiar and the surreal, creating moments that may not behave realistically but still feel believable within their own visual world.</p>
         <p>I mainly work with Cinema 4D across modelling, lighting, animation, simulation, and look development, using Octane and After Effects to shape the final image.</p>
-        <p>Curiosity drives a lot of my process. I like experimenting with unfamiliar tools and workflows, breaking things, rebuilding them, and seeing what unexpected visual ideas come out of the process.</p>
+        <p>Curiosity and experimentation shape my creative process, supported by a systematic production approach. I enjoy exploring new tools, solving technical challenges, and experimenting with AI-assisted workflows to discover new creative possibilities.</p>
         <div class="about-facts">
           <div><strong>Based</strong>Melbourne, Australia</div>
-          <div><strong>Practice</strong>3D · Motion · Interactive</div>
+          <div><strong>Practice</strong>3D · Motion · AI experiments</div>
           <div><strong>Primary tools</strong>Cinema 4D · Octane · After Effects</div>
           <div><strong>Focus</strong>Environment-led storytelling · organic motion</div>
         </div>
