@@ -7,7 +7,8 @@
 <meta name="description" content="Nguyen Nguyen is a 3D Motion Designer exploring storytelling through movement, atmosphere, digital environments, and experimental AI-assisted workflows.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Limelight&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://use.typekit.net/pne4czf.css">
 <style>
   :root{
     --paper:#f7f6f2;
@@ -17,7 +18,7 @@
     --line:#d9d7d1;
     --red:#ff4438;
     --body:'Poppins',Arial,Helvetica,sans-serif;
-    --funk:'Limelight',Impact,sans-serif;
+    --funk:'forma-djr-display','Poppins',Arial,sans-serif;
     --playfunk:'Bowlby One SC','Arial Black',sans-serif;
     --gutter:clamp(18px,2.3vw,38px);
     --header-h:66px;
@@ -259,6 +260,11 @@
     .next-project-preview{width:min(64vw,300px)}
   }
 
+
+  /* Minimal footer below curated work */
+  .site-footer{background:#080808;color:#fff;padding:34px var(--gutter);display:flex;justify-content:space-between;gap:30px;align-items:center;border-top:1px solid #303030}
+  .site-footer .contact-links{font-size:12px}
+  @media(max-width:800px){.site-footer{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -267,22 +273,22 @@
 <header class="site-header" aria-label="Primary navigation">
   <nav class="nav-left">
     <button class="mobile-menu-button" id="menuOpen" type="button">Menu</button>
-    <a class="nav-link" href="/?page=about" target="_blank" rel="noopener">About</a>
+    <a class="nav-link" href="/?page=about">About</a>
     <a class="nav-link" href="/#work">Work</a>
     <button class="nav-link contact-trigger" type="button" aria-haspopup="dialog" aria-controls="contactPanel">Contact</button>
   </nav>
   <a class="brand" href="/" aria-label="Nguyen Nguyen home">NGUYEN NGUYEN</a>
   <nav class="nav-right" aria-label="Social links">
-    <a class="nav-link social-link" href="https://www.linkedin.com/in/itsnhim" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a class="nav-link social-link" href="https://www.linkedin.com/in/itsnhim">LinkedIn ↗</a>
   </nav>
 </header>
 
 <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
   <button class="mobile-close" id="menuClose" type="button">Close</button>
-  <a href="/?page=about" target="_blank" rel="noopener">About ↗</a>
+  <a href="/?page=about">About ↗</a>
   <a href="/#work">Work</a>
   <button class="contact-trigger" type="button">Contact</button>
-  <div class="mobile-social"><a class="social-link" href="https://www.linkedin.com/in/itsnhim" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+  <div class="mobile-social"><a class="social-link" href="https://www.linkedin.com/in/itsnhim">LinkedIn ↗</a></div>
 </div>
 
 <!-- LANDING VIEW -->
@@ -302,7 +308,6 @@
           <div class="section-kicker" style="color:#777">Showreel / Full cut</div>
           <h2 class="full-reel-title" id="fullReelTitle">Watch the full showreel.</h2>
         </div>
-        <a class="full-reel-link" href="https://youtu.be/8DaRTHNASE0?si=JyodCuDWbCWe2hWn" target="_blank" rel="noopener noreferrer">View on YouTube ↗</a>
       </div>
       <div class="full-reel-frame reveal">
         <iframe
@@ -323,7 +328,7 @@
       </div>
 
       <div class="project-grid">
-        <a class="project-card reveal" href="/?project=rattling" target="_blank" rel="noopener" data-project="rattling">
+        <a class="project-card reveal" href="/?project=rattling" data-project="rattling">
           <div class="project-media">
             <img class="project-poster" src="media_v3_test/rattling-thumb.jpg" alt="Rattling temporary thumbnail">
             <video class="project-hover-video" muted loop playsinline preload="metadata"><source src="media_v3_test/rattling-hover.mp4" type="video/mp4"></video>
@@ -331,7 +336,7 @@
           <div class="project-info"><span class="number">01</span><h3>Rattling</h3><span class="type">Short film / 3D animation</span></div>
         </a>
 
-        <a class="project-card reveal" href="/?project=bleaching" target="_blank" rel="noopener" data-project="bleaching">
+        <a class="project-card reveal" href="/?project=bleaching" data-project="bleaching">
           <div class="project-media">
             <img class="project-poster" src="media_v3_test/bleaching-thumb.jpg" alt="Bleaching temporary thumbnail">
             <video class="project-hover-video" muted loop playsinline preload="metadata"><source src="media_v3_test/bleaching-hover.mp4" type="video/mp4"></video>
@@ -339,7 +344,7 @@
           <div class="project-info"><span class="number">02</span><h3>Bleaching</h3><span class="type">Short 3D animation / critical design</span></div>
         </a>
 
-        <a class="project-card reveal" href="/?project=goodmorning" target="_blank" rel="noopener" data-project="goodmorning">
+        <a class="project-card reveal" href="/?project=goodmorning" data-project="goodmorning">
           <div class="project-media">
             <img class="project-poster" src="media_v3_test/goodmorning-thumb.jpg" alt="Good Morning temporary thumbnail">
             <video class="project-hover-video" muted loop playsinline preload="metadata"><source src="media_v3_test/goodmorning-hover.mp4" type="video/mp4"></video>
@@ -347,7 +352,7 @@
           <div class="project-info"><span class="number">03</span><h3>Good Morning</h3><span class="type">Motion graphic</span></div>
         </a>
 
-        <a class="project-card reveal" href="/?project=sangthe" target="_blank" rel="noopener" data-project="sangthe">
+        <a class="project-card reveal" href="/?project=sangthe" data-project="sangthe">
           <div class="project-media">
             <img class="project-poster" src="media_v3_test/sangthe-thumb.jpg" alt="Sang The temporary thumbnail">
             <video class="project-hover-video" muted loop playsinline preload="metadata"><source src="media_v3_test/sangthe-hover.mp4" type="video/mp4"></video>
@@ -357,35 +362,19 @@
       </div>
     </section>
 
-    <section class="about-preview" id="about-preview">
-      <div class="about-preview-grid">
-        <div class="reveal"><div class="section-kicker" style="color:#777">About / Nguyen Nguyen</div><h2 class="letter-play">Generalist in tools. Specific in feeling.</h2></div>
-        <div class="about-preview-copy reveal">
-          <p>I’m Nguyen Nguyen, a 3D Motion Designer exploring storytelling through movement, atmosphere, and digital environments. My work is drawn to dreamlike imagery, organic motion, and experimentation, supported by a systematic production approach.</p>
-          <a class="read-more" href="/?page=about" target="_blank" rel="noopener">Read more about me ↗</a>
-        </div>
+    <footer class="site-footer" id="contact">
+      <div class="contact-links">
+        <a class="social-link" href="https://www.instagram.com/its.nhim_art/">Instagram ↗</a>
+        <a class="social-link" href="https://www.linkedin.com/in/itsnhim">LinkedIn ↗</a>
       </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div>
-        <h2 class="letter-play reveal">Feel free to get in touch.</h2>
-        <div class="contact-primary reveal">
-          <span>nguyenthaonguyen1707@gmail.com</span>
-          <span>+61 422888717</span>
-        </div>
-      </div>
-      <div class="contact-bottom reveal">
-        <div class="contact-links"><a class="social-link" href="https://www.instagram.com/its.nhim_art/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a class="social-link" href="https://www.linkedin.com/in/itsnhim" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="social-link" href="https://www.itsnhim.com/" target="_blank" rel="noopener noreferrer">Vimeo ↗</a></div>
-        <div class="contact-meta">Nguyen Nguyen · 3D Motion Designer · 2026</div>
-      </div>
-    </section>
+      <div class="contact-meta">Nguyen Nguyen · 3D Motion Designer · 2026</div>
+    </footer>
   </main>
 
 </div>
 
 <!-- GLOBAL PLAYGROUND BADGE — shown on every route except About -->
-<a class="playground-badge" id="globalPlaygroundBadge" href="/?page=playground" target="_blank" rel="noopener" aria-label="Open playground in a new tab">
+<a class="playground-badge" id="globalPlaygroundBadge" href="/?page=playground" aria-label="Open playground">
   <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="globalCirclePath" d="M50,50 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0"/></defs><text fill="white" font-family="Poppins, Arial" font-size="8.4" font-weight="700" letter-spacing=".9"><textPath href="#globalCirclePath" startOffset="3%">PLAYGROUND · EXPERIMENTS ·</textPath></text></svg><span class="spark">✦</span>
 </a>
 
@@ -400,14 +389,13 @@
   <div>
     <div class="contact-panel-label">Online</div>
     <nav class="contact-panel-social" aria-label="Contact social links">
-      <a class="social-link" href="https://www.instagram.com/its.nhim_art/" target="_blank" rel="noopener noreferrer">↗ Instagram</a>
-      <a class="social-link" href="https://www.linkedin.com/in/itsnhim" target="_blank" rel="noopener noreferrer">↗ LinkedIn</a>
-      <a class="social-link" href="https://www.itsnhim.com/" target="_blank" rel="noopener noreferrer">↗ Vimeo</a>
+      <a class="social-link" href="https://www.instagram.com/its.nhim_art/">↗ Instagram</a>
+      <a class="social-link" href="https://www.linkedin.com/in/itsnhim">↗ LinkedIn</a>
     </nav>
   </div>
 </aside>
 
-<!-- PROJECT ROUTE: same /, opened with ?project=... -->
+<!-- PROJECT ROUTE: displayed within the same HTML document -->
 <div class="route-page" id="projectRoute" hidden>
   <main>
     <section class="project-hero">
@@ -437,7 +425,7 @@
   </main>
 </div>
 
-<!-- ABOUT ROUTE: same /, opened with ?page=about -->
+<!-- ABOUT ROUTE: displayed within the same HTML document -->
 <div class="route-page" id="aboutRoute" hidden>
   <main class="about-route">
     <section class="about-editorial">
@@ -672,17 +660,26 @@
     card.addEventListener('blur',stop,true);
   });
 
-  /* route handling keeps this as ONE / file while About, Playground
-     and projects still open in separate browser tabs. */
-  const params=new URLSearchParams(location.search);
-  const projectKey=params.get('project');
-  const page=params.get('page');
+  /* Single-page client-side navigation: no new tab and no document reload. */
   const landing=document.getElementById('landingView');
   const projectRoute=document.getElementById('projectRoute');
   const aboutRoute=document.getElementById('aboutRoute');
   const playRoute=document.getElementById('playRoute');
   const globalPlaygroundBadge=document.getElementById('globalPlaygroundBadge');
-
+  function hideAllRoutes(){
+    landing.hidden=true;projectRoute.hidden=true;aboutRoute.hidden=true;playRoute.hidden=true;
+    const hero=document.getElementById('routeHeroVideo');if(hero)hero.pause();
+  }
+  function showPlayground(){
+    const playCollage=document.getElementById('playCollage');
+    if(playCollage && !playCollage.dataset.rendered){
+      playCollage.innerHTML=playgroundMedia.map((item,index)=>item.type==='video'
+        ?`<figure class="play-media"><video autoplay muted loop playsinline preload="metadata" aria-label="Playground video ${index+1}"><source src="${item.src}" type="video/mp4"></video></figure>`
+        :`<figure class="play-media"><img src="${item.src}" alt="Playground image ${index+1}" loading="lazy"></figure>`
+      ).join('');
+      playCollage.dataset.rendered='true';
+    }
+  }
   function showProject(key){
     const d=projectData[key];if(!d)return;
     landing.hidden=true;projectRoute.hidden=false;
@@ -735,21 +732,39 @@
     nextName.addEventListener('pointerenter',showNextPreview);nextName.addEventListener('pointermove',positionNextPreview);nextName.addEventListener('pointerleave',hideNextPreview);nextLink.addEventListener('blur',hideNextPreview,true);
   }
 
-  if(projectKey&&projectData[projectKey])showProject(projectKey);
-  else if(page==='about'){landing.hidden=true;aboutRoute.hidden=false;document.title='About — Nguyen Nguyen'}
-  else if(page==='playground'){
-    landing.hidden=true;playRoute.hidden=false;document.title='Playground — Nguyen Nguyen';
-    const playCollage=document.getElementById('playCollage');
-    if(playCollage){
-      playCollage.innerHTML=playgroundMedia.map((item,index)=>item.type==='video'
-        ?`<figure class="play-media"><video autoplay muted loop playsinline preload="metadata" aria-label="Playground video ${index+1}"><source src="${item.src}" type="video/mp4"></video></figure>`
-        :`<figure class="play-media"><img src="${item.src}" alt="Playground image ${index+1}" loading="lazy"></figure>`
-      ).join('');
+  function renderRoute(){
+    const params=new URLSearchParams(window.location.search);
+    const projectKey=params.get('project');
+    const page=params.get('page');
+    hideAllRoutes();
+    if(projectKey&&projectData[projectKey]){
+      showProject(projectKey);
+    }else if(page==='about'){
+      aboutRoute.hidden=false;document.title='About — Nguyen Nguyen';
+    }else if(page==='playground'){
+      playRoute.hidden=false;document.title='Playground — Nguyen Nguyen';showPlayground();
+    }else{
+      landing.hidden=false;document.title='Nguyen Nguyen — 3D Motion Designer';
+    }
+    globalPlaygroundBadge.hidden=(page==='about');
+    window.scrollTo({top:0,behavior:'instant'});
+    if(window.location.hash && !landing.hidden){
+      requestAnimationFrame(()=>document.getElementById(window.location.hash.slice(1))?.scrollIntoView());
     }
   }
-
-  /* Playground badge appears on landing, project and Playground; never on About. */
-  if(globalPlaygroundBadge) globalPlaygroundBadge.hidden=(page==='about');
+  document.addEventListener('click',event=>{
+    const a=event.target.closest('a[href]');
+    if(!a || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || a.hasAttribute('download'))return;
+    const url=new URL(a.href,window.location.href);
+    if(url.origin!==location.origin || !['http:','https:'].includes(url.protocol))return;
+    event.preventDefault();
+    const next=url.pathname+url.search+url.hash;
+    if(next!==location.pathname+location.search+location.hash)history.pushState({},'',next);
+    closeMenu?.();
+    renderRoute();
+  });
+  window.addEventListener('popstate',renderRoute);
+  renderRoute();
 
   prepareLetters();
 
